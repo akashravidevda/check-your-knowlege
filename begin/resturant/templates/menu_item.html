@@ -1,14 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="light" lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Kitchen Admin - Menu Management</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#0f4c3a",
+                        "primary": "#003426",
+                        "secondary": "#944a00",
+                        // ... keeping your custom colors active
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { background-color: #F8FAFC; }
+        /* Add a little basic styling to the Django form elements so they don't look completely raw */
+        .django-form-container input, .django-form-container textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e2e8f0;
+        }
+        .django-form-container label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+    </style>
 </head>
-<body><form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Save Item</button>
-</form>
+<body class="font-body-base text-on-background">
+
+    <aside class="fixed left-0 top-0 h-screen w-[260px] border-r border-slate-200 bg-white z-50 font-['Plus_Jakarta_Sans'] text-sm tracking-tight flex flex-col p-6">
+        <div class="mb-10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white" data-icon="restaurant">restaurant</span>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-[#0F4C3A]">Kitchen Admin</h1>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Operational Calm</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center gap-3 px-4 py-3 bg-emerald-50 text-[#0F4C3A] font-semibold rounded-lg" href="#">
+                <span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+                Menu Management
+            </a>
+            </nav>
+    </aside>
+
+    <div class="ml-[260px] min-h-screen">
+        <header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-[#F8FAFC]/80 backdrop-blur-md flex justify-between items-center h-16 px-8">
+            <div class="flex items-center gap-4">
+                <h2 class="text-xl font-black text-[#0F4C3A] font-headline-md">Menu Manager</h2>
+            </div>
+        </header>
+
+        <main class="p-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-12 gap-8 items-start">
+                
+                <div class="col-span-12 lg:col-span-4 sticky top-24">
+                    <section class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(15,76,58,0.05)] border border-slate-200 p-6">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-8 h-8 rounded-md bg-emerald-50 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary-container text-sm" data-icon="library_add">library_add</span>
+                            </div>
+                            <h4 class="font-bold text-primary">Add New Dish</h4>
+                        </div>
+                        
+                        <form method="POST" class="space-y-5" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            
+                            <div class="django-form-container">
+                                {{ form.as_p }}
+                            </div>
+
+                            <button class="w-full bg-primary-container text-white py-4 rounded-lg font-bold hover:opacity-90 active:scale-[0.98] transition-all shadow-md mt-2" type="submit">
+                                Save to Menu
+                            </button>
+                        </form>
+                        </section>
+                </div>
+
+                <div class="col-span-12 lg:col-span-8">
+                    <section class="bg-white rounded-xl shadow-[0px_4px_20px_rgba(15,76,58,0.05)] border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                            <h4 class="font-bold text-primary">Active Dishes</h4>
+                        </div>
+                      <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+        <thead>
+            <tr class="bg-slate-50/50">
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Dish Details</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Price</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Status</th>
+                <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+            {% for item in items %}
+            <tr class="group hover:bg-slate-50/50 transition-colors">
+                <td class="px-6 py-5">
+                    <div class="flex items-center gap-4">
+                        {% if item.image %}
+                            <img class="w-14 h-14 rounded-lg object-cover shadow-sm" src="{{ item.image.url }}" alt="{{ item.name }}">
+                        {% else %}
+                            <div class="w-14 h-14 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+                                <span class="material-symbols-outlined">restaurant</span>
+                            </div>
+                        {% endif %}
+                        <div>
+                            <p class="font-bold text-primary text-base leading-tight">{{ item.name }}</p>
+                            <p class="text-slate-500 text-xs mt-1 max-w-[280px] line-clamp-1">{{ item.description }}</p>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-5 text-right">
+                    <span class="font-mono text-primary font-bold text-base">${{ item.price }}</span>
+                </td>
+                <td class="px-6 py-5 text-center">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-100">
+                        In Stock
+                    </span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                    <div class="flex justify-end gap-2">
+                        <button class="p-2 text-slate-400 hover:text-primary transition-all">
+                            <span class="material-symbols-outlined text-[20px]">edit</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="px-6 py-20 text-center">
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="material-symbols-outlined text-4xl text-slate-200">inventory_2</span>
+                        <p class="text-slate-400 font-medium">No dishes found in the kitchen yet.</p>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
 </body>
 </html>
